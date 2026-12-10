@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021050-8146-brown-george-2025-degree-polynomial-root-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph of order $n=|V(G)|\\ge 1$. Its degree polynomial is\n$$\nD(G;x)=\\sum_{v\\in V(G)} x^{\\deg_G(v)}.\n$$\nProve that every nonzero complex root $z$ of $D(G;x)$ satisfies\n$$\n|z|\\le (n-1)^{|\\arg(z)/\\pi|},\n$$\nwhere $\\arg(z)\\in(-\\pi,\\pi]$ is the principal argument.",
+          "title": "Brown–George Conjecture 4.1 on the argument-dependent degree-root bound",
+          "value": "The conjecture sharpens the circular upper bound $n-1$ of Theorem 3.2 using the argument of the root. It agrees with that bound for negative real roots and with the upper bound $\\sqrt{n-1}$ of Proposition 3.5 for nonzero purely imaginary roots. The authors give a star-graph root attaining the proposed bound on pp. 17–18."
+        },
+        "zh": {
+          "statement": "设 $G$ 为顶点数 $n=|V(G)|\\ge 1$ 的有限简单图，其度多项式定义为\n$$\nD(G;x)=\\sum_{v\\in V(G)} x^{\\deg_G(v)}.\n$$\n证明 $D(G;x)$ 的任意非零复根 $z$ 均满足\n$$\n|z|\\le (n-1)^{|\\arg(z)/\\pi|},\n$$\n其中 $\\arg(z)\\in(-\\pi,\\pi]$ 为主辐角。",
+          "title": "Brown–George 猜想 4.1：度多项式根的辐角相关模长上界",
+          "value": "该猜想利用根的辐角细化定理 3.2 给出的圆盘上界 $n-1$。对负实根，它与该上界一致；对非零纯虚根，它与命题 3.5 的上界 $\\sqrt{n-1}$ 一致。原文第 17–18 页给出了达到所猜测上界的星图度根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason I. Brown",
+          "Ian C. George"
+        ],
+        "locator": "§4, PDF p. 17, Conjecture 4.1.",
+        "path": "README.md",
+        "prior_credit": "Brown and George propose Conjecture 4.1 in arXiv:2505.04882v1. Their Theorem 3.2 (p. 15) proves the circular modulus bound for multigraphs, Proposition 3.5 (pp. 16–17) proves the purely imaginary modulus bound, and pp. 17–18 describe supporting cases and the star-graph equality example.",
+        "revision": "3b72583042c28bbc38c8db27bfdc2f7fb9a64e8b",
+        "sha256": "3ca5da647f3e93ca2b3c9950c5b31008eb2c752adc226ff25d82d5381e8fc261"
+      },
+      "state": "preparing",
+      "target_digest": "19ccc958d0e3c1f395c930aea9eb79045a32b24e1ae7c181ad72b4af7fa4f993"
+    }
+  }
 }
