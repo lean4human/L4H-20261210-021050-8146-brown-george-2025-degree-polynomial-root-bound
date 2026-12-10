@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple graph of order $n=|V(G)|\\ge 1$.",
+      "id": "positive-order-simple-graphs",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(G;x)=\\sum_{v\\in V(G)} x^{\\deg_G(v)}.",
+      "id": "degree-polynomial",
+      "lean_fragment": "∑ v, Polynomial.X ^ G.degree v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $z\\in\\mathbb{C}$ with $z\\ne 0$ and $D(G;z)=0$",
+      "id": "nonzero-complex-root",
+      "lean_fragment": "(z : ℂ),\n    z ≠ 0 → (brownGeorgeDegreePolynomial G).eval z = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\arg(z)\\in(-\\pi,\\pi]$ is the principal argument.",
+      "id": "principal-argument",
+      "lean_fragment": "Complex.arg z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|z|\\le (n-1)^{|\\arg(z)/\\pi|},",
+      "id": "modulus-upper-bound",
+      "lean_fragment": "‖z‖ ≤ ((n : ℝ) - 1) ^ (|Complex.arg z| / Real.pi)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b72583042c28bbc38c8db27bfdc2f7fb9a64e8b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the full upper-bound proposition for all nonzero degree roots of finite simple graphs of positive order. The fixed TrureTuring theorem Result.result supplies the proof direction by unfolding the two identically defined degree polynomials.",
+      "credit": "Jason I. Brown and Ian C. George formulate Conjecture 4.1 on PDF page 17 of On the Roots of Degree Polynomials, arXiv:2505.04882v1 (8 May 2025). TrureTuring supplies the separate fixed formal proof through D5.S3.Zeros.DegreeRoots.Result.result.",
+      "motivation": "The conjecture refines the circular bound of Theorem 3.2 by using the principal argument of each root. At the negative real and purely imaginary directions it recovers the corresponding upper bounds in §3, and the star example in §4 attains the conjectured bound.",
+      "statement": "Let $G$ be a finite simple graph of order $n=|V(G)|\\ge 1$. Its degree polynomial is\n$$\nD(G;x)=\\sum_{v\\in V(G)} x^{\\deg_G(v)}.\n$$\nProve that every nonzero complex root $z$ of $D(G;x)$ satisfies\n$$\n|z|\\le (n-1)^{|\\arg(z)/\\pi|},\n$$\nwhere $\\arg(z)\\in(-\\pi,\\pi]$ is the principal argument.",
+      "title": "Brown–George Conjecture 4.1 on the argument-dependent degree-root bound"
+    },
+    "zh": {
+      "contribution": "Lean 固定了所有正阶有限简单图的任意非零度根都满足该模长上界的完整命题。展开定义体相同的两个度多项式后，可直接引用 TrureTuring 的固定定理 Result.result 证明该命题。",
+      "credit": "Jason I. Brown 与 Ian C. George 在 arXiv:2505.04882v1（2025 年 5 月 8 日）第 17 页提出猜想 4.1。TrureTuring 的固定声明 D5.S3.Zeros.DegreeRoots.Result.result 提供形式化证明。",
+      "motivation": "该猜想用根的主辐角细化定理 3.2 的圆盘模长界。在负实轴和纯虚轴方向，它恢复第 3 节相应的上界。第 4 节给出的星图度根能达到所猜测的界。",
+      "statement": "设 $G$ 为顶点数 $n=|V(G)|\\ge 1$ 的有限简单图，其度多项式定义为\n$$\nD(G;x)=\\sum_{v\\in V(G)} x^{\\deg_G(v)}.\n$$\n证明 $D(G;x)$ 的任意非零复根 $z$ 均满足\n$$\n|z|\\le (n-1)^{|\\arg(z)/\\pi|},\n$$\n其中 $\\arg(z)\\in(-\\pi,\\pi]$ 为主辐角。",
+      "title": "Brown–George 猜想 4.1：度多项式根的辐角相关模长上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021050-8146-brown-george-2025-degree-polynomial-root-bound",
+  "review_scope": {
+    "boundary_cases": "Order one gives the constant polynomial 1. At order two each simple graph is regular and has no nonzero degree root. The principal branch includes π and excludes −π. All zero roots are excluded expressly.",
+    "correspondence": {
+      "conclusion": "The modulus of z is at most the real power with base n−1 and exponent |arg(z)/π|. Positivity of π permits Lean to place the absolute value on the angle before division.",
+      "correspondence": "The vertex sum on Fin n includes all vertices and agrees after relabeling. The two root implications precede the norm inequality, and Mathlib’s Complex.arg gives the frozen principal branch.",
+      "definitions": "For a finite simple graph, every vertex contributes the monomial whose exponent is its degree. A degree root is a complex zero and the angle is its principal argument in (−π, π].",
+      "hypotheses": "The graph has positive order n. The quantified complex number z is nonzero and its evaluation by the degree polynomial vanishes.",
+      "reviewer": "site-review-q_ABUMDg0m0WVQ8hsnBpaz7c_CnwUfPN8Ptg8cdn-FE",
+      "scope": "Conjecture 4.1 concerns the argument-dependent upper bound for simple graphs. Theorem 3.2 and Proposition 3.5 are cited for their prior directional bounds. The final paragraph on page 18 gives separate research directions.",
+      "source_statement": "Brown and George, On the Roots of Degree Polynomials, arXiv:2505.04882v1, §4, PDF p. 17, Conjecture 4.1, using the graph and degree-root definitions on pp. 1–2."
+    },
+    "dependencies": "The frozen target uses Mathlib for SimpleGraph, finite sums, complex polynomials and evaluation, principal argument, complex norm and real powers. The cited solution separately imports the fixed TrureTuring result.",
+    "domains": "Natural graph order n with 1 ≤ n, simple graphs on Fin n and complex roots z. The vertex degrees are natural exponents, and the right-hand side lives in ℝ.",
+    "nonvacuity": "The three-vertex path, also the star of order three, has degree polynomial X² + 2X. The root −2 satisfies every antecedent and attains the bound.",
+    "preparer": "site-publication-3b72583042c28bbc38c8db27bfdc2f7fb9a64e8b",
+    "reviewer": "site-review-q_ABUMDg0m0WVQ8hsnBpaz7c_CnwUfPN8Ptg8cdn-FE",
+    "source_sha256": "3ca5da647f3e93ca2b3c9950c5b31008eb2c752adc226ff25d82d5381e8fc261",
+    "target_digest": "19ccc958d0e3c1f395c930aea9eb79045a32b24e1ae7c181ad72b4af7fa4f993"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason I. Brown",
+      "Ian C. George"
+    ],
+    "locator": "§4, PDF p. 17, Conjecture 4.1.",
+    "path": "README.md",
+    "prior_credit": "Brown and George propose Conjecture 4.1 in arXiv:2505.04882v1. Their Theorem 3.2 (p. 15) proves the circular modulus bound for multigraphs, Proposition 3.5 (pp. 16–17) proves the purely imaginary modulus bound, and pp. 17–18 describe supporting cases and the star-graph equality example.",
+    "revision": "3b72583042c28bbc38c8db27bfdc2f7fb9a64e8b",
+    "sha256": "3ca5da647f3e93ca2b3c9950c5b31008eb2c752adc226ff25d82d5381e8fc261"
+  },
+  "source_digest": "3ca5da647f3e93ca2b3c9950c5b31008eb2c752adc226ff25d82d5381e8fc261",
+  "sources": {
+    "README.md": {
+      "sha256": "3ca5da647f3e93ca2b3c9950c5b31008eb2c752adc226ff25d82d5381e8fc261"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nopen Classical in\nnoncomputable def brownGeorgeDegreePolynomial {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Polynomial ℂ :=\n  ∑ v, Polynomial.X ^ G.degree v\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (G : SimpleGraph (Fin n)) (z : ℂ),\n    z ≠ 0 → (brownGeorgeDegreePolynomial G).eval z = 0 →\n      ‖z‖ ≤ ((n : ℝ) - 1) ^ (|Complex.arg z| / Real.pi)\n",
+    "state": "preparing",
+    "target_digest": "19ccc958d0e3c1f395c930aea9eb79045a32b24e1ae7c181ad72b4af7fa4f993"
+  },
+  "target_id": "proposition"
+}
