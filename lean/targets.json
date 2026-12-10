@@ -24,6 +24,30 @@
           "value": "该猜想利用根的辐角细化定理 3.2 给出的圆盘上界 $n-1$。对负实根，它与该上界一致；对非零纯虚根，它与命题 3.5 的上界 $\\sqrt{n-1}$ 一致。原文第 17–18 页给出了达到所猜测上界的星图度根。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one gives the constant polynomial 1. At order two each simple graph is regular and has no nonzero degree root. The principal branch includes π and excludes −π. All zero roots are excluded expressly.",
+        "correspondence": {
+          "conclusion": "The modulus of z is at most the real power with base n−1 and exponent |arg(z)/π|. Positivity of π permits Lean to place the absolute value on the angle before division.",
+          "correspondence": "The vertex sum on Fin n includes all vertices and agrees after relabeling. The two root implications precede the norm inequality, and Mathlib’s Complex.arg gives the frozen principal branch.",
+          "definitions": "For a finite simple graph, every vertex contributes the monomial whose exponent is its degree. A degree root is a complex zero and the angle is its principal argument in (−π, π].",
+          "hypotheses": "The graph has positive order n. The quantified complex number z is nonzero and its evaluation by the degree polynomial vanishes.",
+          "reviewer": "site-review-q_ABUMDg0m0WVQ8hsnBpaz7c_CnwUfPN8Ptg8cdn-FE",
+          "scope": "Conjecture 4.1 concerns the argument-dependent upper bound for simple graphs. Theorem 3.2 and Proposition 3.5 are cited for their prior directional bounds. The final paragraph on page 18 gives separate research directions.",
+          "source_statement": "Brown and George, On the Roots of Degree Polynomials, arXiv:2505.04882v1, §4, PDF p. 17, Conjecture 4.1, using the graph and degree-root definitions on pp. 1–2."
+        },
+        "dependencies": "The frozen target uses Mathlib for SimpleGraph, finite sums, complex polynomials and evaluation, principal argument, complex norm and real powers. The cited solution separately imports the fixed TrureTuring result.",
+        "domains": "Natural graph order n with 1 ≤ n, simple graphs on Fin n and complex roots z. The vertex degrees are natural exponents, and the right-hand side lives in ℝ.",
+        "evidence": {
+          "audit_sha256": "540046f0a8e59ea80b1ff9d7f7b45c0c0136543d2938cd8b38911dbefb28573b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27152c4e9786f8822fb97bd496926da9b55994d951ca46c9bf143b16e0d9a4c1"
+        },
+        "nonvacuity": "The three-vertex path, also the star of order three, has degree polynomial X² + 2X. The root −2 satisfies every antecedent and attains the bound.",
+        "preparer": "site-publication-3b72583042c28bbc38c8db27bfdc2f7fb9a64e8b",
+        "reviewer": "site-review-q_ABUMDg0m0WVQ8hsnBpaz7c_CnwUfPN8Ptg8cdn-FE",
+        "source_sha256": "3ca5da647f3e93ca2b3c9950c5b31008eb2c752adc226ff25d82d5381e8fc261",
+        "target_digest": "19ccc958d0e3c1f395c930aea9eb79045a32b24e1ae7c181ad72b4af7fa4f993"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "3b72583042c28bbc38c8db27bfdc2f7fb9a64e8b",
         "sha256": "3ca5da647f3e93ca2b3c9950c5b31008eb2c752adc226ff25d82d5381e8fc261"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "19ccc958d0e3c1f395c930aea9eb79045a32b24e1ae7c181ad72b4af7fa4f993"
     }
   }
